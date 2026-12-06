@@ -11,6 +11,8 @@
 - Optional scheduling: `docs/SCHEDULING.md` (a Claude Code scheduled task, or `docs/examples/jobs-weekly.yml` for GitHub
   Actions in a private repo). On demand stays the default.
 - Fix: live requests without secret parameters failed (a local import shadowed `urllib`).
+- Fix: USAJOBS clearances are mapped from the exact values the API returns (verified live), e.g. "Sensitive Compartmented
+  Information" → TS/SCI; "Top Secret" was read as Secret before.
 
 ## 0.2.0 (2026-12-06): phase v1, with resume-builder
 - Reads a resume-builder profile (`profile/` + `local/profile/`, schema 1 in resume-builder's `docs/PROFILE.md`): target titles

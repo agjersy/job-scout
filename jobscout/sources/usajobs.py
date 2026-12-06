@@ -28,11 +28,19 @@ def requests(cfg, companies, creds):
                       None, headers)
 
 
+# SecurityClearance values seen in live results (2026-12): Sensitive Compartmented Information, Top Secret, Secret,
+# Confidential, Q Access Authorization, L Access Authorization, Not Required, Other.
+CLEARANCE_FIELD = {
+    "sensitive compartmented information": "ts_sci", "top secret/sci": "ts_sci", "ts/sci": "ts_sci",
+    "top secret": "top_secret", "q access authorization": "top_secret", "secret": "secret",
+    "l access authorization": "secret", "confidential": "secret", "public trust": "public_trust",
+    "not required": "none", "not applicable": "none", "other": "none",
+}
+
+
 def _clearance(details: dict, text: str) -> str:
-    raw = str(details.get("SecurityClearance") or "")
-    m = {"not required": "none", "not applicable": "none", "public trust": "public_trust", "secret": "secret",
-         "top secret": "top_secret", "ts/sci": "ts_sci", "sci": "ts_sci", "q access": "top_secret", "l access": "secret"}
-    lvl = next((v for k, v in m.items() if k in raw.lower()), "none") if raw else "none"
+    raw = str(details.get("SecurityClearance") or "").strip().lower()
+    lvl = CLEARANCE_FIELD.get(raw, "none")
     found = detect_clearance(text)
     return found if clearance_rank(found) > clearance_rank(lvl) else lvl
 

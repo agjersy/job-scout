@@ -14,8 +14,9 @@ host at most, and a User-Agent that names the tool.
     usajobs_key: "…"
     usajobs_email: "you@example.com"
     ```
-  - In a Claude Code cloud session, save the key as a network secret for `data.usajobs.gov` (header `Authorization-Key`) and set
-    `JOBSCOUT_USAJOBS_KEY` to any placeholder: the proxy fills in the real key.
+  - In a Claude Code cloud session, save the key as a network secret for `data.usajobs.gov` with header **`Authorization-Key`**
+    and **no prefix** (not `Authorization`/Bearer: USAJOBS answers 401), set `JOBSCOUT_USAJOBS_KEY` to a placeholder such as
+    `proxy-injected` (the proxy replaces it), and set `JOBSCOUT_USAJOBS_EMAIL` as an environment variable.
 - **What's sent:** each keyword (your `keywords`, or your `titles` when `keywords` is empty), the posting age (`DatePosted`, at
   most 60 days), and `RemoteIndicator` when you search remote-only. Up to 250 results per keyword.
 - **Clearance:** taken from the posting's SecurityClearance field, or from the text when that's higher.

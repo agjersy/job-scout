@@ -98,6 +98,11 @@ class SourceTests(unittest.TestCase):
         p = ps[0]
         self.assertEqual((p.us, p.salary_min, p.salary_max, p.clearance), (True, 98000, 127000, "none"))
         self.assertIn("Supervise staff", p.description)
+        from jobscout.sources.usajobs import _clearance
+        for raw, want in [("Sensitive Compartmented Information", "ts_sci"), ("Top Secret", "top_secret"), ("Secret", "secret"),
+                          ("Q Access Authorization", "top_secret"), ("Not Required", "none"), ("Other", "none")]:
+            self.assertEqual(_clearance({"SecurityClearance": raw}, ""), want, raw)
+        self.assertEqual(_clearance({"SecurityClearance": "Other"}, "must hold an active TS/SCI"), "ts_sci")
 
 
 class HnRemotiveTests(unittest.TestCase):

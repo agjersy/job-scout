@@ -14,7 +14,7 @@ class CliTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.ws = self.tmp / "ws"
-        shutil.copytree(ROOT / "examples" / "demo", self.ws, ignore=shutil.ignore_patterns("leads", "local"))
+        shutil.copytree(ROOT / "examples" / "demo", self.ws, ignore=shutil.ignore_patterns("leads", "local", "approved.yaml", "digests"))
         self.env = {**os.environ, "JOBSCOUT_FIXTURES": str(ROOT / "tests" / "fixtures"), "JOBSCOUT_TODAY": "2026-12-01",
                     "JOBSCOUT_USAJOBS_KEY": "test", "JOBSCOUT_USAJOBS_EMAIL": "test@example.com", "JOBSCOUT_HOME": str(self.ws)}
 

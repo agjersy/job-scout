@@ -20,6 +20,18 @@ host at most, and a User-Agent that names the tool.
   most 60 days), and `RemoteIndicator` when you search remote-only. Up to 250 results per keyword.
 - **Clearance:** taken from the posting's SecurityClearance field, or from the text when that's higher.
 
+## Adzuna (US job aggregator)
+
+- API: `https://api.adzuna.com/v1/api/jobs/us/search/1` ([docs](https://developer.adzuna.com/docs/search)). Collects postings
+  from many US job boards and employer sites.
+- **Key:** free app id and key from <https://developer.adzuna.com/signup>. Set `JOBSCOUT_ADZUNA_APP_ID` and
+  `JOBSCOUT_ADZUNA_APP_KEY`, or `adzuna_app_id` / `adzuna_app_key` in `local/jobs/credentials.yaml`. Adzuna takes them in the
+  query string. job-scout adds them only on the wire: they're never in the cache, fixture names, leads, or `plan` output.
+  (A cloud environment's network secrets can't fill query parameters, so set the variables in the session.)
+- **What's sent:** each keyword, and each of your locations except "remote" (`where`), plus the age limit. Up to 50 results per
+  request.
+- Descriptions are short snippets, so scores lean on the title. Estimated ("predicted") salaries are ignored.
+
 ## Greenhouse, Lever, Ashby (company job boards)
 
 | | Board API | Board name is the last part of… |
@@ -45,6 +57,7 @@ host at most, and a User-Agent that names the tool.
 | ClearanceJobs | no public API |
 | Workday, iCIMS, Taleo boards | no public, documented posting API |
 | The Muse | public API, but it refuses requests from cloud machines (HTTP 403); may be added as an option |
+| Adzuna's "predicted" salaries | estimates, not the employer's numbers |
 
 Found a posting elsewhere? Save it as a lead with `scripts/jobs add --url … --company … --title … --file posting.txt`.
 

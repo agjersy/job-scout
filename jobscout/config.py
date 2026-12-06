@@ -12,7 +12,7 @@ DEFAULTS = {
     "locations": [], "remote": "allow", "us_only": True, "min_salary": 0, "clearance": "none", "max_age_days": 30,
     "min_score": 40, "use_profile": True, "exclude_titles": [],
     "sources": {"usajobs": {"enabled": True}, "greenhouse": {"enabled": True}, "lever": {"enabled": True},
-                "ashby": {"enabled": True}},
+                "ashby": {"enabled": True}, "adzuna": {"enabled": True}},
 }
 
 SEARCH_TEMPLATE = """\
@@ -45,6 +45,7 @@ sources:
   greenhouse: {{enabled: true}}   # company boards listed in companies.yaml
   lever: {{enabled: true}}
   ashby: {{enabled: true}}
+  adzuna: {{enabled: true}}       # US job aggregator, keyword search; needs a free app id and key (see docs/SOURCES.md)
 """
 
 COMPANIES_TEMPLATE = """\
@@ -108,7 +109,7 @@ def load_credentials() -> dict:
     creds = {}
     if CREDENTIALS.exists():
         creds.update(yaml.safe_load(CREDENTIALS.read_text()) or {})
-    for k in ("usajobs_key", "usajobs_email"):
+    for k in ("usajobs_key", "usajobs_email", "adzuna_app_id", "adzuna_app_key"):
         v = os.environ.get(f"JOBSCOUT_{k.upper()}")
         if v:
             creds[k] = v

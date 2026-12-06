@@ -11,6 +11,9 @@ from ..model import Posting, Request
 from ..text import annualize, clearance_rank, detect_clearance, html_to_text
 
 NAME, HOST, KIND = "usajobs", "data.usajobs.gov", "search"
+NEEDS_KEY = True
+KEY_NOTE = "USAJOBS also receives your API key and registered email, as its terms require"
+KEY_HELP = "set JOBSCOUT_USAJOBS_KEY and JOBSCOUT_USAJOBS_EMAIL"
 
 
 def requests(cfg, companies, creds):

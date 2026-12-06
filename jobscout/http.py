@@ -34,7 +34,9 @@ def fixture_name(url: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "_", url.split("://", 1)[-1]).strip("_")[:180] + ".json"
 
 
-def get_json(url: str, headers: dict | None = None, refresh: bool = False, cache: bool = True):
+def get_json(url: str, headers: dict | None = None, refresh: bool = False, cache: bool = True,
+             secret_params: dict | None = None):
+    """`url` is the public part (cache key, fixture name); `secret_params` (API keys) are appended only on the wire."""
     fx = os.environ.get("JOBSCOUT_FIXTURES")
     if fx:
         f = Path(fx) / fixture_name(url)
@@ -52,7 +54,11 @@ def get_json(url: str, headers: dict | None = None, refresh: bool = False, cache
     if wait > 0:
         time.sleep(wait)
     h = {"User-Agent": USER_AGENT, "Accept": "application/json", **(headers or {})}
-    req = urllib.request.Request(url, headers=h)
+    wire = url
+    if secret_params:
+        import urllib.parse
+        wire += ("&" if "?" in url else "?") + urllib.parse.urlencode(secret_params)
+    req = urllib.request.Request(wire, headers=h)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             body = r.read()

@@ -60,11 +60,21 @@ def make_plan(only: str | None = None) -> Plan:
             if hits:
                 plan.blocks += [(r, v, t) for v, t in hits]
                 plan.requests.append((r, "blocked"))
-            elif name == "usajobs" and not r.headers:
+            elif getattr(src, "NEEDS_KEY", False) and not (r.headers or r.secret_params):
                 plan.requests.append((r, "no-credentials"))
             else:
                 plan.requests.append((r, "approved" if r.key in ok else "new"))
     return plan
+
+
+def fetch(r, refresh: bool = False, cache: bool = True) -> list:
+    """Fetch and parse one request. A source may define fetch(req, get) for multi-step APIs."""
+    mod = ALL[r.source]
+    get = lambda url, **kw: http.get_json(url, kw.get("headers", r.headers), refresh=refresh, cache=cache,
+                                          secret_params=kw.get("secret_params", r.secret_params))
+    if hasattr(mod, "fetch"):
+        return mod.fetch(r, get)
+    return mod.parse(r, get(r.url))
 
 
 @dataclass
@@ -106,14 +116,13 @@ def run(only: str | None = None, refresh: bool = False, today: dt.date | None = 
             rep.unapproved += status == "new"
             continue
         try:
-            data = http.get_json(r.url, r.headers, refresh=refresh)
+            postings = fetch(r, refresh)
         except http.NotFound:
             rep.errors.append(f"{r.source} {r.outgoing}: not found")
             continue
         except http.FetchError as e:
             rep.errors.append(f"{r.source} {r.outgoing}: {e}")
             continue
-        postings = ALL[r.source].parse(r, data)
         rep.fetched[r.source] += len(postings)
         for p in postings:
             res = evaluate(p, cfg, extra, facts, today)

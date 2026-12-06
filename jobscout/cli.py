@@ -13,7 +13,7 @@ from .model import Posting
 from .paths import HOME, LOCAL, PRIVATE_JOBS, TOOL, TRACKED_JOBS, jobs_dir, leads_dir, rel, tracked
 from .profile import load_profile
 from .score import evaluate
-from .search import approve, make_plan, run
+from .search import approve, fetch, make_plan, run
 from .sources import ALL
 
 
@@ -49,8 +49,8 @@ def _print_plan(plan) -> None:
             mark = {"approved": "  ok ", "new": " NEW ", "blocked": "BLOCK", "no-credentials": " key?"}[st]
             label = ", ".join(f"{k}={v}" for k, v in r.outgoing.items())
             print(f"   [{mark}] {label}" + (f"   ({r.company})" if r.company and r.company.lower() != label.split('=')[-1] else ""))
-        if src == "usajobs" and any(st != "no-credentials" for _, st in items):
-            print("          (USAJOBS also receives your API key and registered email, as its terms require)")
+        if getattr(mod, "KEY_NOTE", "") and any(st != "no-credentials" for _, st in items):
+            print(f"          ({mod.KEY_NOTE})")
     for src, why in plan.skipped:
         print(f"\n  {src}: skipped ({why})")
     if plan.blocks:
@@ -58,8 +58,8 @@ def _print_plan(plan) -> None:
         for r, v, t in plan.blocks:
             print(f"   {r.source}: '{v}' contains '{t}'")
         print("   Change the keyword, or (if it's really fine to send) add the term under allow_terms in search.yaml.")
-    if any(st == "no-credentials" for _, st in plan.requests):
-        print("\nUSAJOBS needs JOBSCOUT_USAJOBS_KEY and JOBSCOUT_USAJOBS_EMAIL (or local/jobs/credentials.yaml); see docs/SOURCES.md.")
+    for src in dict.fromkeys(r.source for r, st in plan.requests if st == "no-credentials"):
+        print(f"\n{src}: {ALL[src].KEY_HELP} (or local/jobs/credentials.yaml); see docs/SOURCES.md. Skipped until then.")
 
 
 def cmd_plan(a) -> int:
@@ -233,6 +233,7 @@ def cmd_doctor(a) -> int:
     print(f"  profile:   {'none' if prof.empty else f'{len(prof.approved_facts())} approved facts, {len(prof.skill_terms())} skills'}")
     creds = load_credentials()
     print(f"  USAJOBS:   {'key and email set' if creds.get('usajobs_key') and creds.get('usajobs_email') else 'no key (optional)'}")
+    print(f"  Adzuna:    {'app id and key set' if creds.get('adzuna_app_id') and creds.get('adzuna_app_key') else 'no key (optional)'}")
     plan = make_plan(None)
     tried = set()
     for r, st in plan.requests:
@@ -240,7 +241,7 @@ def cmd_doctor(a) -> int:
             continue
         tried.add(r.source)
         try:
-            n = len(ALL[r.source].parse(r, http.get_json(r.url, r.headers, refresh=a.live, cache=not a.live)))
+            n = len(fetch(r, refresh=a.live, cache=not a.live))
             print(f"  {r.source:10} ok: {n} postings from {', '.join(f'{k}={v}' for k, v in r.outgoing.items())}")
         except (http.NotFound, http.FetchError) as e:
             print(f"  {r.source:10} FAILED: {e}")

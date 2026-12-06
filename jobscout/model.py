@@ -13,6 +13,7 @@ class Request:
     outgoing: dict[str, str]
     company: str | None = None
     headers: dict[str, str] = field(default_factory=dict)
+    secret_params: dict[str, str] = field(default_factory=dict)   # keys sent in the query string; never cached or shown
 
     @property
     def key(self) -> str:

@@ -55,6 +55,7 @@ they're versioned with the rest of your private repo (`untrack` reverses it).
 | Source | What | Key |
 |---|---|---|
 | USAJOBS | every US federal job, keyword search | free API key ([docs/SOURCES.md](docs/SOURCES.md)) |
+| Adzuna | US job aggregator (many boards), keyword search | free app id + key |
 | Greenhouse | company job boards | none |
 | Lever | company job boards | none |
 | Ashby | company job boards | none |

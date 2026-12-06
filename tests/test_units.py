@@ -100,6 +100,42 @@ class SourceTests(unittest.TestCase):
         self.assertIn("Supervise staff", p.description)
 
 
+class AdzunaAndSecretsTests(unittest.TestCase):
+    def test_adzuna(self):
+        c = cfg(titles=["Operations Manager"], locations=["Columbus, OH", "remote"], max_age_days=30)
+        reqs = list(ALL["adzuna"].requests(c, [], {"adzuna_app_id": "ID123", "adzuna_app_key": "KEY456"}))
+        self.assertEqual(len(reqs), 1)                                   # "remote" isn't sent as a place
+        r = reqs[0]
+        self.assertEqual(r.outgoing, {"keyword": "Operations Manager", "where": "Columbus, OH"})
+        self.assertNotIn("KEY456", r.url + r.key + fixture_name(r.url))  # keys never in the URL, plan key, or file names
+        self.assertEqual(r.secret_params, {"app_id": "ID123", "app_key": "KEY456"})
+        ps = ALL["adzuna"].parse(r, fixture(r.url))
+        self.assertEqual((ps[0].title, ps[0].us, ps[0].salary_min), ("Operations Manager - Distribution", True, 92000))
+        self.assertIsNone(ps[1].salary_min)                              # predicted salaries are ignored
+
+    def test_secret_params_not_cached(self):
+        import os, tempfile
+        from unittest import mock
+        from jobscout import http
+        body = json.dumps({"ok": 1}).encode()
+
+        class Resp:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return body
+        seen = {}
+
+        def fake(req, timeout=0):
+            seen["url"] = req.full_url
+            return Resp()
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(http, "CACHE", Path(d)), \
+                mock.patch.dict(os.environ, {"JOBSCOUT_FIXTURES": ""}), mock.patch("urllib.request.urlopen", fake):
+            self.assertEqual(http.get_json("https://h.example/x?a=1", secret_params={"app_key": "S3CRET"}), {"ok": 1})
+            self.assertIn("app_key=S3CRET", seen["url"])
+            for f in Path(d).iterdir():
+                self.assertNotIn("S3CRET", f.name + f.read_text())
+
+
 def posting(**kw):
     base = dict(source="t", source_id="1", company="Acme", title="Operations Manager", url="u", location="Columbus, OH",
                 us=True, posted="2026-11-25", description="lean methods, sql dashboards, vendor management, PMP")

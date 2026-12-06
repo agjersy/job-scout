@@ -26,6 +26,8 @@ first_seen: '2026-12-01'
 last_seen: '2026-12-01'
 notes: []                          # `--note` entries, dated
 also_at: []                        # the same job found at another source
+application: applications/…        # set by resume-builder's `new --lead`
+applied_on: '2026-12-08'           # set by resume-builder's `sent`
 ---
 
 # Operations Manager at Northwind Freight
@@ -47,6 +49,12 @@ Rules:
 
 ## Handing a lead to resume-builder
 
-`scripts/resume new --lead <lead file or id>` (resume-builder 2.2+) creates the application folder. It copies the posting into
-`job-description.md` and prefills `brief.yaml` (`company`, `role`, `source`, `posting_url`, `lead`), and the folder's
-`background.md` lists the matched facts and gaps as a starting point. When you mark the application `sent`, the lead becomes `applied`.
+`scripts/resume new --lead <lead file, id, or unique part of its name>` (resume-builder 2.2+) creates the application folder:
+- `job-description.md` gets the posting, with its address and the lead id;
+- `brief.yaml` gets `company`, `role`, `posting_url`, and `lead:` (the path to this file);
+- the folder's `CHANGELOG.md` v0 entry records the score, matched facts, and missing must-haves, as a starting point for tailoring
+  (they're hints, never facts: every claim still cites the profile);
+- the lead gets `application: <folder>` and `status: shortlisted`.
+
+When you mark the application sent (`scripts/resume sent`), the lead becomes `applied` with `applied_on`. A lead that lives in
+`local/` stays private even if the application folder is tracked; only its path is in `brief.yaml`.

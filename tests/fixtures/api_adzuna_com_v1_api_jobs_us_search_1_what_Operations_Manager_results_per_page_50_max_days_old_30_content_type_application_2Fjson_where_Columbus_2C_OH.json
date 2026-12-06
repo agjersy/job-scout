@@ -1,0 +1,49 @@
+{
+ "count": 2,
+ "results": [
+  {
+   "id": "5000001",
+   "title": "<strong>Operations</strong> Manager - Distribution",
+   "company": {
+    "display_name": "Tailspin Logistics (fictional)"
+   },
+   "location": {
+    "display_name": "Columbus, Franklin County",
+    "area": [
+     "US",
+     "Ohio",
+     "Franklin County",
+     "Columbus"
+    ]
+   },
+   "description": "Lead a distribution team; lean process improvement, inventory control and vendor management\u2026",
+   "redirect_url": "https://www.example.com/adzuna/5000001",
+   "created": "2026-11-27T10:00:00Z",
+   "salary_min": 92000,
+   "salary_max": 110000,
+   "salary_is_predicted": "0",
+   "contract_time": "full_time"
+  },
+  {
+   "id": "5000002",
+   "title": "Operations Manager",
+   "company": {
+    "display_name": "Woodgrove Retail (fictional)"
+   },
+   "location": {
+    "display_name": "Columbus, Franklin County",
+    "area": [
+     "US",
+     "Ohio"
+    ]
+   },
+   "description": "Store operations\u2026",
+   "redirect_url": "https://www.example.com/adzuna/5000002",
+   "created": "2026-11-28T10:00:00Z",
+   "salary_min": 61000,
+   "salary_max": 61000,
+   "salary_is_predicted": "1",
+   "contract_time": "full_time"
+  }
+ ]
+}

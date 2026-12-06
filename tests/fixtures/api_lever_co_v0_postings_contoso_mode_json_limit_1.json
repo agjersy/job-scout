@@ -1,0 +1,32 @@
+[
+ {
+  "id": "c0ffee01-0000-4000-8000-000000000001",
+  "text": "Distribution Center Manager",
+  "country": "US",
+  "workplaceType": "onsite",
+  "categories": {
+   "commitment": "Full-time",
+   "location": "Columbus, OH",
+   "team": "Operations",
+   "allLocations": [
+    "Columbus, OH"
+   ]
+  },
+  "createdAt": 1795618800000,
+  "hostedUrl": "https://jobs.example.com/contoso/c0ffee01",
+  "descriptionPlain": "Contoso Supply (fictional) needs a Distribution Center Manager to run inventory control, safety programs, and a team of 40 associates.",
+  "lists": [
+   {
+    "text": "What you'll do",
+    "content": "<li>Lead supervisors and associates</li><li>Improve pick accuracy with lean methods</li><li>Report KPIs with SQL and spreadsheets</li>"
+   }
+  ],
+  "additionalPlain": "",
+  "salaryRange": {
+   "min": 90000,
+   "max": 115000,
+   "currency": "USD",
+   "interval": "per-year-salary"
+  }
+ }
+]

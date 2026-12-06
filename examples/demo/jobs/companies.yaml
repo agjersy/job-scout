@@ -1,0 +1,8 @@
+# FICTIONAL companies; their boards are answered offline from tests/fixtures/.
+companies:
+  - name: Northwind Freight
+    greenhouse: northwind
+  - name: Contoso Supply
+    lever: contoso
+  - name: Fabrikam Goods
+    ashby: fabrikam

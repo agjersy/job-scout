@@ -1,0 +1,55 @@
+# Sources
+
+job-scout uses only **official, public APIs**, within their terms, with a 24-hour cache, about two requests per second per
+host at most, and a User-Agent that names the tool.
+
+## USAJOBS (US federal jobs)
+
+- API: `https://data.usajobs.gov/api/search` ([reference](https://developer.usajobs.gov/api-reference/get-api-search)).
+- **Key:** free. Request one at <https://developer.usajobs.gov/apirequest/>. The API requires two headers on every request:
+  `Authorization-Key` (your key) and `User-Agent` (the email you registered with). Give job-scout both, never in a tracked file:
+  - environment variables `JOBSCOUT_USAJOBS_KEY` and `JOBSCOUT_USAJOBS_EMAIL`, or
+  - `local/jobs/credentials.yaml` (git-ignored):
+    ```yaml
+    usajobs_key: "…"
+    usajobs_email: "you@example.com"
+    ```
+  - In a Claude Code cloud session, save the key as a network secret for `data.usajobs.gov` (header `Authorization-Key`) and set
+    `JOBSCOUT_USAJOBS_KEY` to any placeholder: the proxy fills in the real key.
+- **What's sent:** each keyword (your `keywords`, or your `titles` when `keywords` is empty), the posting age (`DatePosted`, at
+  most 60 days), and `RemoteIndicator` when you search remote-only. Up to 250 results per keyword.
+- **Clearance:** taken from the posting's SecurityClearance field, or from the text when that's higher.
+
+## Greenhouse, Lever, Ashby (company job boards)
+
+| | Board API | Board name is the last part of… |
+|---|---|---|
+| Greenhouse | `boards-api.greenhouse.io/v1/boards/<board>/jobs?content=true` | `boards.greenhouse.io/<board>` or `job-boards.greenhouse.io/<board>` |
+| Lever | `api.lever.co/v0/postings/<board>?mode=json` | `jobs.lever.co/<board>` |
+| Ashby | `api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true` | `jobs.ashbyhq.com/<board>` |
+
+- No key. Each request downloads the company's whole board, and all filtering happens locally, so **the only thing revealed is the
+  board name**.
+- `scripts/jobs company add "Name"` guesses board names (e.g. `acmerobotics`, `acme-robotics`, `acme`) on each service. A
+  Greenhouse guess must match the company name the board reports. Pass `--greenhouse/--lever/--ashby SLUG` to set one yourself.
+  Adding a company approves its board requests.
+- US: from Lever's `country`, Ashby's address country, Greenhouse's office location, or the location text.
+- Salary: Lever's `salaryRange` and Ashby's compensation, when published; otherwise the first yearly range in the text
+  (hourly ranges are annualized at 2,080 hours).
+
+## Not included, and why
+
+| Site | Why |
+|---|---|
+| LinkedIn, Indeed, Glassdoor, ZipRecruiter | no public job-search API; their terms forbid automated access |
+| ClearanceJobs | no public API |
+| Workday, iCIMS, Taleo boards | no public, documented posting API |
+| The Muse | public API, but it refuses requests from cloud machines (HTTP 403); may be added as an option |
+
+Found a posting elsewhere? Save it as a lead with `scripts/jobs add --url … --company … --title … --file posting.txt`.
+
+## Adding a source
+
+A source is one module in `jobscout/sources/` with `NAME`, `HOST`, `KIND` (`board` or `search`), `requests(cfg, companies, creds)`
+(each request's `outgoing` dict is exactly what it reveals), and `parse(request, data)` returning `Posting`s. Add a recorded,
+**fictional** fixture under `tests/fixtures/` and a parser test. CI never touches the network.

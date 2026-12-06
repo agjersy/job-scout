@@ -1,0 +1,34 @@
+# FICTIONAL demo search for the demo persona (an operations manager in Columbus, OH). Tracked layout (jobs/), so you can read it.
+titles:
+  - "Operations Manager"
+  - "Program Manager"
+keywords: []
+skills:
+  - {"lean": 2}
+  - "warehouse management system"
+  - "inventory control"
+  - "sql"
+  - "vendor"
+  - "supervisors"
+must_have: []
+nice_to_have: ["pmp", "change management"]
+dealbreakers: ["relocation required"]
+exclude_titles: ["intern", "software engineer", "head of"]
+aliases:
+  sql: ["structured query language"]
+locations:
+  - "Columbus, OH"
+  - "OH"
+  - "remote"
+remote: allow
+us_only: true
+min_salary: 80000
+clearance: none
+max_age_days: 30
+min_score: 40
+use_profile: true
+sources:
+  usajobs: {enabled: true}
+  greenhouse: {enabled: true}
+  lever: {enabled: true}
+  ashby: {enabled: true}

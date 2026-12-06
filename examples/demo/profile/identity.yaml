@@ -1,0 +1,38 @@
+# FICTIONAL demo identity. Replace with your own in profile/identity.yaml (or local/profile/identity.yaml).
+name: Jordan Avery
+location: Columbus, OH
+phone: +1-555-555-0142
+email: jordan.avery@example.com
+linkedin: linkedin.com/in/jordan-avery-example
+
+headline:
+  default: Operations & Program Manager
+  subtitle: Process Improvement · Cross-Functional Delivery
+
+summary:
+  resume: >-
+    Operations and program manager with ten years in logistics and retail operations: runs multi-site programs end to
+    end, turns messy processes into measured, repeatable ones, and leads teams through change. Known for clear
+    communication with frontline staff and executives alike.
+  cv: >-
+    Operations and program manager with ten years in logistics and retail operations. Runs multi-site programs end to
+    end, from vendor selection to rollout and training; turns messy processes into measured, repeatable ones with lean
+    methods and simple data tools; and leads teams through change with clear, plain communication.
+
+education:
+  - id: identity.education.bs
+    text: B.S. Business Administration (Operations Management), Lakeview State University, 2015
+
+certifications:
+  - id: identity.certifications.pmp
+    text: Project Management Professional (PMP), 2020
+  - id: identity.certifications.lss-green
+    text: Lean Six Sigma Green Belt, 2019
+
+awards:
+  - id: identity.awards.ops-excellence
+    text: Brightwater Operations Excellence Award, 2023
+
+publications:
+  - id: identity.publications.talk-2024
+    text: '"Small Data, Big Savings: Spreadsheet Analytics for Warehouse Teams," Midwest Supply Chain Forum, 2024'

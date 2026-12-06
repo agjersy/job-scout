@@ -1,0 +1,18 @@
+# FICTIONAL demo skills, as a stack from broad (top) to foundational (bottom). Cite as skills.<layer>.
+stack:
+  - id: skills.leadership
+    layer: Leadership
+    short: Team leadership · change management · coaching
+    items: [team leadership, change management, coaching supervisors, executive communication]
+  - id: skills.operations
+    layer: Operations
+    short: Logistics · inventory · safety
+    items: [warehouse operations, inventory control, safety programs, vendor and carrier management]
+  - id: skills.methods
+    layer: Methods
+    short: Lean · Six Sigma · program management
+    items: [lean process design, Six Sigma (Green Belt), program and project management (PMP), budgeting]
+  - id: skills.tools
+    layer: Tools
+    short: WMS · SQL · spreadsheets
+    items: [warehouse management systems, SQL, advanced spreadsheets, dashboards]

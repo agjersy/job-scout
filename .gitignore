@@ -1,0 +1,5 @@
+# Private by default: your search settings, companies, leads, cache, approvals, and keys live here
+local/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,82 @@
+# FICTIONAL demo facts. Every claim in a product must trace to an id here (or identity/skills/background).
+banned_terms:
+  - Project Falcon    # an internal code name the demo persona may not use publicly
+
+contexts:
+  bw:
+    title: Operations Manager
+    org: Brightwater Logistics
+    location: Columbus, OH
+    dates: 2018 -- Present
+    summary: Regional third-party logistics provider; four distribution centers.
+  nr:
+    title: Store Operations Coordinator
+    org: Northfield Retail Group
+    location: Dayton, OH
+    dates: 2015 -- 2018
+
+accomplishments:
+  - id: bw.wms-rollout
+    context: bw
+    status: approved
+    cv: Led the rollout of a new warehouse management system across **4 distribution centers**, on schedule and **8% under budget**.
+    resume: Led a warehouse management system rollout across **4 distribution centers**, on schedule and **8% under budget**.
+    metrics: ["4 distribution centers", "8% under budget"]
+    tags: [program-management, systems, rollout, budget, leadership]
+    guardrails:
+      - Jordan led the rollout program, not the software selection (a committee chose the vendor). Don't say "selected".
+
+  - id: bw.pick-accuracy
+    context: bw
+    status: approved
+    cv: Redesigned the pick-and-pack process with lean methods, raising order accuracy from **97.1% to 99.4%**.
+    metrics: ["97.1%", "99.4%"]
+    tags: [process-improvement, lean, quality, operations]
+
+  - id: bw.team-lead
+    context: bw
+    status: approved
+    cv: Manage a team of **3 supervisors and 40 associates** on two shifts.
+    metrics: ["3 supervisors", "40 associates"]
+    tags: [leadership, people-management, operations]
+
+  - id: bw.vendor-savings
+    context: bw
+    status: approved
+    cv: Renegotiated carrier and packaging contracts, saving **$310K per year**.
+    metrics: ["$310K per year"]
+    tags: [vendor-management, negotiation, cost-savings]
+
+  - id: bw.dashboard
+    context: bw
+    status: approved
+    cv: Built a weekly operations dashboard in spreadsheets and SQL that replaced six manual reports.
+    tags: [data, reporting, automation, sql]
+
+  - id: bw.training-program
+    context: bw
+    status: draft
+    cv: Created an onboarding program that cut new-hire ramp time from six weeks to three.
+    tags: [training, onboarding, people-development]
+    notes: Draft until Jordan confirms the before/after numbers.
+
+  - id: bw.safety
+    context: bw
+    status: approved
+    cv: Drove a safety program that reduced recordable incidents by **35%** over two years.
+    metrics: ["35%"]
+    tags: [safety, compliance, operations]
+
+  - id: nr.inventory
+    context: nr
+    status: approved
+    cv: Introduced cycle counting at **12 stores**, cutting inventory shrink by **18%**.
+    metrics: ["12 stores", "18%"]
+    tags: [inventory, retail, process-improvement]
+
+  - id: nr.scheduling
+    context: nr
+    status: approved
+    cv: Rebuilt staff scheduling templates to match foot-traffic data, reducing overtime by **22%**.
+    metrics: ["22%"]
+    tags: [scheduling, data, labor-cost]

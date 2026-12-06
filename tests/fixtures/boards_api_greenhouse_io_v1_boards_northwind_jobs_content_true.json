@@ -1,0 +1,73 @@
+{
+ "jobs": [
+  {
+   "id": 101,
+   "title": "Operations Manager",
+   "company_name": "Northwind Freight",
+   "location": {
+    "name": "Columbus, OH"
+   },
+   "absolute_url": "https://job-boards.example.com/northwind/jobs/101",
+   "first_published": "2026-11-20T09:00:00-05:00",
+   "updated_at": "2026-11-25T09:00:00-05:00",
+   "offices": [
+    {
+     "name": "Columbus",
+     "location": "US"
+    }
+   ],
+   "metadata": [
+    {
+     "name": "Location Type",
+     "value": "On-Site"
+    }
+   ],
+   "content": "&lt;p&gt;Northwind Freight (fictional) is hiring an Operations Manager for our Columbus distribution center.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Lead a team of supervisors and associates across two shifts&lt;/li&gt;&lt;li&gt;Drive lean process improvement and order accuracy&lt;/li&gt;&lt;li&gt;Own the warehouse management system rollout and weekly SQL dashboards&lt;/li&gt;&lt;li&gt;Manage carrier and vendor relationships and the site budget&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Salary range: $95,000 - $120,000 per year.&lt;/p&gt;"
+  },
+  {
+   "id": 102,
+   "title": "Senior Software Engineer",
+   "company_name": "Northwind Freight",
+   "location": {
+    "name": "Remote - United States"
+   },
+   "absolute_url": "https://job-boards.example.com/northwind/jobs/102",
+   "first_published": "2026-11-28T09:00:00-05:00",
+   "updated_at": "2026-11-28T09:00:00-05:00",
+   "offices": [],
+   "metadata": [],
+   "content": "&lt;p&gt;Build routing services in Go and Kubernetes.&lt;/p&gt;&lt;p&gt;$160K - $190K&lt;/p&gt;"
+  },
+  {
+   "id": 103,
+   "title": "Warehouse Operations Manager",
+   "company_name": "Northwind Freight",
+   "location": {
+    "name": "Toronto, Canada"
+   },
+   "absolute_url": "https://job-boards.example.com/northwind/jobs/103",
+   "first_published": "2026-11-22T09:00:00-05:00",
+   "updated_at": "2026-11-22T09:00:00-05:00",
+   "offices": [],
+   "metadata": [],
+   "content": "&lt;p&gt;Lead warehouse operations, lean, and inventory control in Toronto.&lt;/p&gt;"
+  },
+  {
+   "id": 104,
+   "title": "Operations Program Manager",
+   "company_name": "Northwind Freight",
+   "location": {
+    "name": "Remote - US"
+   },
+   "absolute_url": "https://job-boards.example.com/northwind/jobs/104",
+   "first_published": "2026-10-01T09:00:00-05:00",
+   "updated_at": "2026-10-01T09:00:00-05:00",
+   "offices": [],
+   "metadata": [],
+   "content": "&lt;p&gt;Run cross-functional programs across our network. PMP preferred. Change management experience.&lt;/p&gt;"
+  }
+ ],
+ "meta": {
+  "total": 4
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "LanguageCode": "EN",
+ "SearchParameters": {},
+ "SearchResult": {
+  "SearchResultCount": 1,
+  "SearchResultCountAll": 1,
+  "SearchResultItems": [
+   {
+    "MatchedObjectId": "900001",
+    "MatchedObjectDescriptor": {
+     "PositionID": "EX-26-0001",
+     "PositionTitle": "Supervisory Logistics Management Specialist (Operations Manager)",
+     "PositionURI": "https://www.usajobs.gov/job/900001",
+     "PositionLocationDisplay": "Columbus, Ohio",
+     "OrganizationName": "Example Federal Agency (fictional)",
+     "DepartmentName": "Department of Examples",
+     "PositionSchedule": [
+      {
+       "Name": "Full-time",
+       "Code": "1"
+      }
+     ],
+     "QualificationSummary": "Experience leading warehouse operations, inventory control, and process improvement with lean methods.",
+     "PositionRemuneration": [
+      {
+       "MinimumRange": "98000",
+       "MaximumRange": "127000",
+       "RateIntervalCode": "PA",
+       "Description": "Per Year"
+      }
+     ],
+     "PublicationStartDate": "2026-11-24T00:00:00.0000",
+     "ApplicationCloseDate": "2026-12-24T23:59:59.9970",
+     "UserArea": {
+      "Details": {
+       "JobSummary": "Manage a team of supervisors in a regional distribution operation.",
+       "MajorDuties": [
+        "Plan and direct logistics programs",
+        "Supervise staff and set performance standards",
+        "Build reports and dashboards"
+       ],
+       "SecurityClearance": "Not Required",
+       "TeleworkEligible": false,
+       "RemoteIndicator": false
+      }
+     }
+    }
+   }
+  ]
+ }
+}

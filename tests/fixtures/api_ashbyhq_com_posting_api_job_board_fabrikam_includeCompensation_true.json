@@ -1,0 +1,59 @@
+{
+ "apiVersion": "1",
+ "jobs": [
+  {
+   "id": "fab-001",
+   "title": "Operations Manager, Fulfillment",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "employmentType": "FullTime",
+   "location": "Remote (US)",
+   "secondaryLocations": [],
+   "address": {
+    "postalAddress": {
+     "addressCountry": "United States"
+    }
+   },
+   "publishedAt": "2026-11-30T12:00:00.000+00:00",
+   "jobUrl": "https://jobs.example.com/fabrikam/fab-001",
+   "applyUrl": "https://jobs.example.com/fabrikam/fab-001/apply",
+   "descriptionPlain": "Fabrikam Goods (fictional) is remote-first. Own fulfillment operations end to end: vendor and carrier management, lean process design, dashboards, and a team of supervisors.",
+   "compensation": {
+    "compensationTiers": [
+     {
+      "components": [
+       {
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 105000,
+        "maxValue": 130000
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fab-002",
+   "title": "Head of People",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "employmentType": "FullTime",
+   "location": "New York, NY",
+   "secondaryLocations": [],
+   "address": {
+    "postalAddress": {
+     "addressCountry": "USA",
+     "addressRegion": "NY"
+    }
+   },
+   "publishedAt": "2026-11-29T12:00:00.000+00:00",
+   "jobUrl": "https://jobs.example.com/fabrikam/fab-002",
+   "descriptionPlain": "Lead HR.",
+   "compensation": null
+  }
+ ]
+}

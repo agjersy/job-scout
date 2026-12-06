@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 (2026-12-06): phase v2, AI and convenience
+- Claude Code skills: `/find-jobs` (settings, companies, plan shown for approval, search, summary) and `/triage` (fit notes
+  citing profile fact ids and gaps; shortlist or dismiss with the owner).
+- `triage` command: a fit assessment stored on the lead, kept across searches. `digest [--since] [--save]`: a Markdown summary of
+  new, shortlisted, and applied leads.
+- Lead lifecycle through `applied` (`scripts/jobs applied`, or resume-builder's `sent`).
+- Sources: Hacker News "Who is hiring?" and Remotive (both off by default; reveal nothing about you).
+- Approvals live next to the settings (`approved.yaml`), so a tracked private repo can run scheduled searches; `track` moves them.
+- Optional scheduling: `docs/SCHEDULING.md` (a Claude Code scheduled task, or `docs/examples/jobs-weekly.yml` for GitHub
+  Actions in a private repo). On demand stays the default.
+- Fix: live requests without secret parameters failed (a local import shadowed `urllib`).
+
 ## 0.2.0 (2026-12-06): phase v1, with resume-builder
 - Reads a resume-builder profile (`profile/` + `local/profile/`, schema 1 in resume-builder's `docs/PROFILE.md`): target titles
   and skills for `init` and scoring, approved facts matched by tag (`matched_facts` in each lead), private terms for the block.

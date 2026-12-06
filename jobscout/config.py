@@ -12,7 +12,8 @@ DEFAULTS = {
     "locations": [], "remote": "allow", "us_only": True, "min_salary": 0, "clearance": "none", "max_age_days": 30,
     "min_score": 40, "use_profile": True, "exclude_titles": [],
     "sources": {"usajobs": {"enabled": True}, "greenhouse": {"enabled": True}, "lever": {"enabled": True},
-                "ashby": {"enabled": True}, "adzuna": {"enabled": True}},
+                "ashby": {"enabled": True}, "adzuna": {"enabled": True}, "hn": {"enabled": False},
+                "remotive": {"enabled": False}},
 }
 
 SEARCH_TEMPLATE = """\
@@ -46,6 +47,8 @@ sources:
   lever: {{enabled: true}}
   ashby: {{enabled: true}}
   adzuna: {{enabled: true}}       # US job aggregator, keyword search; needs a free app id and key (see docs/SOURCES.md)
+  hn: {{enabled: false}}          # Hacker News "Who is hiring?" monthly thread (tech, startups)
+  remotive: {{enabled: false}}    # remote jobs from Remotive
 """
 
 COMPANIES_TEMPLATE = """\

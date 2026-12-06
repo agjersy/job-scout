@@ -10,7 +10,9 @@ Good matches are saved as **lead files** you can read, shortlist, dismiss, or tu
 - **You see every request first.** `scripts/jobs plan` lists every request a search would make. New ones need your approval.
   Any keyword that contains a private term from your profile (your name, your employer, a code name) is blocked.
 - **Explainable scores.** Each lead records the titles, skills, and profile facts it matched, and what it's missing.
-- **On demand.** Nothing runs unless you run it.
+- **On demand.** Nothing runs unless you run it. Scheduling is optional ([docs/SCHEDULING.md](docs/SCHEDULING.md)).
+- **AI optional.** Claude Code skills `/find-jobs` (set up, approve, search, summarize) and `/triage` (fit notes that cite profile
+  facts) sit on top of a deterministic CLI that works without them.
 - **Works alone or with resume-builder.** Use it on its own with a short `search.yaml`, or next to the builder in your private
   resume repo, where it reads your profile and hands leads to `scripts/resume new --lead`.
 
@@ -59,6 +61,8 @@ they're versioned with the rest of your private repo (`untrack` reverses it).
 | Greenhouse | company job boards | none |
 | Lever | company job boards | none |
 | Ashby | company job boards | none |
+| Hacker News "Who is hiring?" | the monthly thread (tech, startups); off by default | none |
+| Remotive | remote jobs (a small sample per call); off by default | none |
 
 Board sources download a company's whole board, so the only thing they reveal is which company you looked at. Details,
 limits, and the sources that are deliberately left out are in [docs/SOURCES.md](docs/SOURCES.md).
@@ -73,6 +77,8 @@ scripts/jobs list [--all] [--status S] [--min-score N]
 scripts/jobs show | shortlist | dismiss | applied LEAD [--note TEXT]
 scripts/jobs company add "Name" [--greenhouse S] [--lever S] [--ashby S]   |   company list
 scripts/jobs add --url U --company C --title T [--file posting.txt]   a posting you found yourself
+scripts/jobs digest [--since 7d] [--save]    Markdown summary: new, shortlisted, recently applied
+scripts/jobs triage LEAD --fit strong|possible|weak --note "…" [--fact ID] [--gap "…"]   a fit note that survives refreshes
 scripts/jobs doctor [--live]                 settings, credentials, and a smoke test of each source
 scripts/jobs track | untrack                 move settings and leads between local/jobs/ and jobs/
 # any command: --home DIR (or JOBSCOUT_HOME) to use another workspace

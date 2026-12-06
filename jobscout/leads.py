@@ -77,7 +77,8 @@ def upsert(p: Posting, r, by_id: dict, by_key: dict, today: str | None = None) -
             lead.meta["last_seen"] = today
             lead.save()
             return "kept", lead
-        keep = {k: lead.meta[k] for k in ("status", "first_seen", "notes", "also_at") if k in lead.meta}
+        keep = {k: lead.meta[k] for k in ("status", "first_seen", "notes", "also_at", "triage", "application", "applied_on")
+                if k in lead.meta}
         if lead.meta.get("id") != p.id:
             keep["also_at"] = sorted(set((lead.meta.get("also_at") or []) + [lead.meta.get("url")]) - {None, p.url})
         lead.meta = {**meta, **keep, "last_seen": today}

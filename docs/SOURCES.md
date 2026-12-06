@@ -49,6 +49,19 @@ host at most, and a User-Agent that names the tool.
 - Salary: Lever's `salaryRange` and Ashby's compensation, when published; otherwise the first yearly range in the text
   (hourly ranges are annualized at 2,080 hours).
 
+## Hacker News "Who is hiring?" (off by default)
+
+- The public Algolia HN API (`hn.algolia.com`). Always fetches the latest monthly thread, so it reveals nothing about you.
+- Each top-level comment is a posting; the header line ("Company | Role | Location | REMOTE …") gives company, title, and place.
+  Posts without a role in the header are titled "(see posting)". Mostly tech and startups. Turn on with `sources: {hn: {enabled: true}}`.
+
+## Remotive (off by default)
+
+- `remotive.com/api/remote-jobs`: downloads the current list (the free API returns a small sample, about 15 jobs) and filters
+  locally. Remote only; US eligibility comes from "candidate required location" ("Worldwide" counts as unknown, which is kept).
+- Remotive's terms: link back to the job on Remotive and name Remotive as the source (every lead has `source: remotive` and the
+  Remotive `url`), and fetch at most a few times a day (the 24 h cache does). Turn on with `sources: {remotive: {enabled: true}}`.
+
 ## Not included, and why
 
 | Site | Why |

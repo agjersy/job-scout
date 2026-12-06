@@ -10,7 +10,7 @@ import yaml
 from . import http
 from .config import load_companies, load_credentials, load_search
 from .leads import all_leads, upsert
-from .paths import APPROVED
+from .paths import approved_file
 from .privacy import blocked, private_terms
 from .profile import load_profile
 from .score import evaluate
@@ -27,13 +27,15 @@ class Plan:
 
 
 def approved() -> set[str]:
-    return set((yaml.safe_load(APPROVED.read_text()) or {}).get("approved") or []) if APPROVED.exists() else set()
+    f = approved_file()
+    return set((yaml.safe_load(f.read_text()) or {}).get("approved") or []) if f.exists() else set()
 
 
 def approve(keys) -> None:
     a = approved() | set(keys)
-    APPROVED.parent.mkdir(parents=True, exist_ok=True)
-    APPROVED.write_text("# Outgoing requests you approved (`scripts/jobs plan --approve`). Private; never tracked.\n"
+    f = approved_file()
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text("# Outgoing requests you approved (`scripts/jobs plan --approve`). Kept next to your search settings.\n"
                         + yaml.safe_dump({"approved": sorted(a)}, allow_unicode=True))
 
 

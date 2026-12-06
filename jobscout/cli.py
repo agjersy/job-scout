@@ -248,13 +248,73 @@ def cmd_doctor(a) -> int:
     return 0
 
 
+def _since(v: str | None) -> dt.date:
+    from .search import today_date
+    today = today_date()
+    if not v:
+        return today - dt.timedelta(days=7)
+    if v.endswith("d") and v[:-1].isdigit():
+        return today - dt.timedelta(days=int(v[:-1]))
+    return dt.date.fromisoformat(v)
+
+
+def _line(l) -> str:
+    m = l.meta
+    bits = [str(m.get("location") or ""), str(m.get("salary") or ""), "remote" if m.get("remote") else ""]
+    facts = ", ".join(m.get("matched_facts") or [])
+    tri = m.get("triage") or {}
+    return (f"- **{m.get('score', 0)}** [{m.get('title')}]({m.get('url')}), {m.get('company')}"
+            + (f" ({' · '.join(b for b in bits if b)})" if any(bits) else "")
+            + (f"  \n  matches: {', '.join(m.get('matched_terms') or [])[:160]}" if m.get("matched_terms") else "")
+            + (f"  \n  facts: {facts}" if facts else "")
+            + (f"  \n  missing: {', '.join(m['missing_must'])}" if m.get("missing_must") else "")
+            + (f"  \n  triage ({tri.get('fit')}): {tri.get('note')}" if tri else "")
+            + f"  \n  `{l.path.stem}`")
+
+
+def cmd_digest(a) -> int:
+    since = _since(a.since)
+    leads = all_leads()
+    d = lambda l, k: str(l.meta.get(k) or "")
+    new = sorted((l for l in leads if l.meta.get("status") == "new" and d(l, "first_seen") >= since.isoformat()
+                  and (l.meta.get("score") or 0) >= a.min_score), key=lambda l: -(l.meta.get("score") or 0))
+    short = sorted((l for l in leads if l.meta.get("status") == "shortlisted"), key=lambda l: -(l.meta.get("score") or 0))
+    applied = [l for l in leads if l.meta.get("status") == "applied" and d(l, "applied_on") >= since.isoformat()]
+    from .search import today_date
+    out = [f"# Job leads since {since.isoformat()}", "",
+           f"{len(new)} new · {len(short)} shortlisted · {len(applied)} applied since then · {len(leads)} leads in total", ""]
+    for title, group in (("New", new[: a.top]), ("Shortlisted", short), ("Applied", applied)):
+        if group:
+            out += [f"## {title}", ""] + [_line(l) for l in group] + [""]
+    if len(new) > a.top:
+        out += [f"_{len(new) - a.top} more new leads: `scripts/jobs list`_", ""]
+    text = "\n".join(out)
+    if a.save:
+        f = jobs_dir() / "digests" / f"{today_date().isoformat()}.md"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text + "\n")
+        print(f"saved {rel(f)}")
+    else:
+        print(text)
+    return 0
+
+
+def cmd_triage(a) -> int:
+    l = find(a.lead)
+    l.meta["triage"] = {"fit": a.fit, "note": a.note, "gaps": a.gap or [], "facts": a.fact or [],
+                        "by": a.by, "date": dt.date.today().isoformat()}
+    l.save()
+    print(f"{l.path.stem}: triage {a.fit}")
+    return 0
+
+
 def _move(src_dir, dst_dir) -> int:
     if not src_dir.exists():
         print(f"nothing to move: {rel(src_dir)} doesn't exist")
         return 1
     dst_dir.mkdir(parents=True, exist_ok=True)
     moved = 0
-    for name in ("search.yaml", "companies.yaml", "leads"):
+    for name in ("search.yaml", "companies.yaml", "approved.yaml", "leads", "digests"):
         s, d = src_dir / name, dst_dir / name
         if s.exists():
             if d.exists():
@@ -307,6 +367,18 @@ def main(argv=None) -> int:
     s = sub.add_parser("add", help="save a posting you found yourself as a lead")
     s.add_argument("--url", required=True); s.add_argument("--company", required=True); s.add_argument("--title", required=True)
     s.add_argument("--location"); s.add_argument("--file", help="the posting text"); s.set_defaults(fn=cmd_add)
+    s = sub.add_parser("digest", help="a Markdown summary of new, shortlisted, and applied leads")
+    s.add_argument("--since", help="7d (default), 30d, or YYYY-MM-DD"); s.add_argument("--top", type=int, default=20)
+    s.add_argument("--min-score", type=int, default=0)
+    s.add_argument("--save", action="store_true", help="write it to digests/<date>.md next to your leads")
+    s.set_defaults(fn=cmd_digest)
+    s = sub.add_parser("triage", help="record a fit assessment on a lead (kept across searches)")
+    s.add_argument("lead"); s.add_argument("--fit", required=True, choices=["strong", "possible", "weak"])
+    s.add_argument("--note", required=True, help="one or two sentences, citing the posting and profile fact ids")
+    s.add_argument("--gap", action="append", help="a requirement the profile doesn't show (repeatable)")
+    s.add_argument("--fact", action="append", help="a profile fact id that supports the fit (repeatable)")
+    s.add_argument("--by", default="owner", help="who made the call: owner, or the AI harness (e.g. claude)")
+    s.set_defaults(fn=cmd_triage)
     s = sub.add_parser("doctor", help="check settings, credentials, and each source")
     s.add_argument("--live", action="store_true", help="bypass the cache"); s.set_defaults(fn=cmd_doctor)
     s = sub.add_parser("track", help="move settings and leads to jobs/ (tracked; private workspace repos only)")

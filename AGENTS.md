@@ -27,7 +27,12 @@ scripts/jobs search                 # fetch, filter, score, write leads
 scripts/jobs list | show | shortlist | dismiss | applied
 scripts/jobs company add "Name"
 scripts/jobs add --url … --company … --title … --file posting.txt
+scripts/jobs triage LEAD --fit … --note … [--fact ID] [--gap …] --by <harness>   # fit notes cite the posting and fact ids only
+scripts/jobs digest [--since 7d]
 ```
+
+Claude Code skills: `/find-jobs` and `/triage` (in `.claude/skills/`; copied into a resume-builder workspace by
+`workspace init --with job-scout`).
 
 ## Workspaces
 

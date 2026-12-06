@@ -40,7 +40,7 @@ class CliTests(unittest.TestCase):
         self.assertIn("4 new", out)
         self.assertEqual(len(self.leads()), 4)
         self.assertIn("0 new, 4 updated", self.jobs("search"))
-        self.assertTrue((self.ws / "local" / "jobs" / "approved.yaml").exists())
+        self.assertTrue((self.ws / "jobs" / "approved.yaml").exists())         # approvals live next to the settings
 
     def test_status_survives_search(self):
         self.jobs("plan", "--approve")
@@ -62,7 +62,7 @@ class CliTests(unittest.TestCase):
         out = self.jobs("plan", "--approve")
         self.assertIn("BLOCK", out)
         self.assertIn("contains 'Jordan Avery'", out)
-        approved = (self.ws / "local" / "jobs" / "approved.yaml").read_text()
+        approved = (self.ws / "jobs" / "approved.yaml").read_text()
         self.assertNotIn("Jordan", approved)
 
     def test_profile_facts_matched(self):
@@ -71,6 +71,20 @@ class CliTests(unittest.TestCase):
         txt = next((self.ws / "jobs" / "leads").glob("*northwind*")).read_text()
         self.assertIn("matched_facts:", txt)
         self.assertIn("bw.", txt)
+
+    def test_digest_and_triage(self):
+        self.jobs("plan", "--approve")
+        self.jobs("search")
+        self.jobs("triage", "northwind", "--fit", "strong", "--note", "Lean and WMS rollout match.", "--fact", "bw.wms-rollout",
+                  "--by", "claude")
+        self.jobs("shortlist", "northwind")
+        self.jobs("search")                                              # a refresh keeps the triage
+        out = self.jobs("digest", "--since", "2026-11-01")
+        self.assertIn("## New", out)
+        self.assertIn("## Shortlisted", out)
+        self.assertIn("triage (strong): Lean and WMS rollout match.", out)
+        self.jobs("digest", "--save")
+        self.assertTrue((self.ws / "jobs" / "digests" / "2026-12-01.md").exists())
 
     def test_manual_add(self):
         p = self.tmp / "posting.txt"

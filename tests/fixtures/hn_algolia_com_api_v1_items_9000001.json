@@ -1,0 +1,31 @@
+{
+ "id": 9000001,
+ "title": "Ask HN: Who is hiring? (December 2026)",
+ "children": [
+  {
+   "id": 9100001,
+   "created_at": "2026-12-01T17:00:00Z",
+   "text": "Tailspin Logistics (fictional) | Operations Manager | Columbus, OH | ONSITE | Full-time<p>Run our fulfillment floor: lean, WMS, supervisors. $100k - $125k.</p>"
+  },
+  {
+   "id": 9100002,
+   "created_at": "2026-12-01T18:00:00Z",
+   "text": "Litware (fictional) | REMOTE (US) | Senior Backend Engineer<p>Go and Postgres.</p>"
+  },
+  {
+   "id": 9100003,
+   "created_at": "2026-12-01T19:00:00Z",
+   "text": "Proseware (fictional) | ONSITE | Berlin, Germany<p>Several roles.</p>"
+  },
+  {
+   "id": 9100004,
+   "created_at": "2026-12-01T19:30:00Z",
+   "text": "no header separators here, just chatter"
+  },
+  {
+   "id": 9100005,
+   "created_at": "2026-12-01T20:00:00Z",
+   "text": null
+  }
+ ]
+}

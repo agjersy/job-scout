@@ -10,6 +10,7 @@ import os
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -56,7 +57,6 @@ def get_json(url: str, headers: dict | None = None, refresh: bool = False, cache
     h = {"User-Agent": USER_AGENT, "Accept": "application/json", **(headers or {})}
     wire = url
     if secret_params:
-        import urllib.parse
         wire += ("&" if "?" in url else "?") + urllib.parse.urlencode(secret_params)
     req = urllib.request.Request(wire, headers=h)
     try:

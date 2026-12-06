@@ -12,7 +12,7 @@ Inside HOME:
   local/jobs/                PRIVATE (git-ignored), the default: search.yaml, companies.yaml, leads/
   jobs/                      TRACKED, only after `scripts/jobs track` (for a private workspace repo)
   local/jobs/cache/          HTTP cache (always private)
-  local/jobs/approved.yaml   the outgoing requests you approved (always private)
+  approved.yaml (next to search.yaml)   the outgoing requests you approved
   local/jobs/credentials.yaml   API keys, if you don't use environment variables (always private)
   profile/, local/profile/   a resume-builder profile, read when present (never sent anywhere)
 """
@@ -48,7 +48,6 @@ LOCAL = HOME / "local"
 PRIVATE_JOBS = LOCAL / "jobs"
 TRACKED_JOBS = HOME / "jobs"
 CACHE = PRIVATE_JOBS / "cache"
-APPROVED = PRIVATE_JOBS / "approved.yaml"
 CREDENTIALS = PRIVATE_JOBS / "credentials.yaml"
 PROFILE_DIRS = [HOME / "profile", LOCAL / "profile"]
 
@@ -60,6 +59,10 @@ def tracked() -> bool:
 
 def jobs_dir() -> Path:
     return TRACKED_JOBS if tracked() else PRIVATE_JOBS
+
+
+def approved_file() -> Path:
+    return jobs_dir() / "approved.yaml"
 
 
 def leads_dir() -> Path:

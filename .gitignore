@@ -3,3 +3,7 @@ local/
 __pycache__/
 *.pyc
 .DS_Store
+
+# The demo writes these when you run it
+examples/demo/jobs/approved.yaml
+examples/demo/jobs/digests/

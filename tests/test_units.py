@@ -100,6 +100,28 @@ class SourceTests(unittest.TestCase):
         self.assertIn("Supervise staff", p.description)
 
 
+class HnRemotiveTests(unittest.TestCase):
+    def test_hn(self):
+        from jobscout.search import fetch
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"JOBSCOUT_FIXTURES": str(FX)}):
+            ps = fetch(next(ALL["hn"].requests({}, [], {})))
+        self.assertEqual(len(ps), 3)                                         # chatter and deleted comments are skipped
+        a, b, c = ps
+        self.assertEqual((a.company, a.title, a.us, a.salary_min), ("Tailspin Logistics", "Operations Manager", True, 100000))
+        self.assertIn("Columbus, OH", a.location)
+        self.assertEqual((b.title, b.remote, b.us), ("Senior Backend Engineer", True, True))
+        self.assertEqual((c.title, c.us), ("(see posting)", False))
+        self.assertEqual(a.url, "https://news.ycombinator.com/item?id=9100001")
+
+    def test_remotive(self):
+        r = next(ALL["remotive"].requests({}, [], {}))
+        ps = ALL["remotive"].parse(r, fixture(r.url))
+        self.assertEqual([p.us for p in ps], [True, False, None])
+        self.assertEqual((ps[0].salary_min, ps[0].remote, ps[0].location), (110000, True, "Remote (USA)"))
+
+
 class AdzunaAndSecretsTests(unittest.TestCase):
     def test_adzuna(self):
         c = cfg(titles=["Operations Manager"], locations=["Columbus, OH", "remote"], max_age_days=30)
@@ -130,6 +152,8 @@ class AdzunaAndSecretsTests(unittest.TestCase):
             return Resp()
         with tempfile.TemporaryDirectory() as d, mock.patch.object(http, "CACHE", Path(d)), \
                 mock.patch.dict(os.environ, {"JOBSCOUT_FIXTURES": ""}), mock.patch("urllib.request.urlopen", fake):
+            self.assertEqual(http.get_json("https://h.example/plain"), {"ok": 1})             # no secrets: plain URL
+            self.assertEqual(seen["url"], "https://h.example/plain")
             self.assertEqual(http.get_json("https://h.example/x?a=1", secret_params={"app_key": "S3CRET"}), {"ok": 1})
             self.assertIn("app_key=S3CRET", seen["url"])
             for f in Path(d).iterdir():
